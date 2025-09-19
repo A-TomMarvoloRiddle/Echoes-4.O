@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-calm-50 text-text-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-primary text-white px-6 py-3 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-primary-500 px-6 py-3 rounded-xl font-medium border-2 border-primary-500 hover:bg-primary-500 hover:text-white transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl shadow-lg p-6 border border-gray-100;
+  }
+  
+  .card-hover {
+    @apply card hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all duration-200;
+  }
+  
+  .mood-emoji {
+    @apply w-12 h-12 rounded-full flex items-center justify-center text-2xl cursor-pointer transition-all duration-200 hover:scale-110;
+  }
+  
+  .mood-emoji.active {
+    @apply bg-primary-100 border-2 border-primary-500;
+  }
+  
+  .waveform {
+    @apply h-2 bg-gradient-primary rounded-full animate-pulse-soft;
+  }
+  
+  .avatar {
+    @apply w-16 h-16 rounded-full bg-gradient-primary flex items-center justify-center text-white font-semibold text-lg;
+  }
+  
+  .chat-bubble {
+    @apply max-w-xs lg:max-w-md px-4 py-3 rounded-2xl;
+  }
+  
+  .chat-bubble.user {
+    @apply bg-primary-500 text-white ml-auto;
+  }
+  
+  .chat-bubble.ai {
+    @apply bg-gray-100 text-text-primary mr-auto;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  
+  .backdrop-blur-soft {
+    backdrop-filter: blur(8px);
+  }
+}
